@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4d6d, #ff9aa2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+    .box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 320px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        position: relative;
+    }
+    h1 {
+        color: #ff4d6d;
+    }
+    p {
+        font-size: 18px;
+        margin-bottom: 60px;
+    }
+    button {
+        padding: 10px 22px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        position: absolute;
+    }
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        left: 50px;
+        bottom: 25px;
+    }
+    #no {
+        background: #999;
+        color: white;
+        right: 50px;
+        bottom: 25px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+    <h1>Vanshu ❤️</h1>
+    <p>Will you be my Valentine?</p>
+
+    <button id="yes" onclick="yesClick()">YES</button>
+    <button id="no" onmouseover="moveNo()" onclick="moveNo()">NO</button>
+</div>
+
+<script>
+function moveNo() {
+    let noBtn = document.getElementById("no");
+    let box = document.getElementById("box");
+
+    let maxX = box.clientWidth - noBtn.clientWidth;
+    let maxY = box.clientHeight - noBtn.clientHeight;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function yesClick() {
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#ff4d6d,#ff9aa2);
+            font-family:Arial;
+            color:white;
+            text-align:center;
+        ">
+            <div>
+                <h1>Yayyyy! 😍❤️</h1>
+                <h2>Vanshu, you just made my day 💖</h2>
+                <p style="font-size:20px;">
+                    From now on, every day feels like Valentine’s Day 🌹✨
+                </p>
+            </div>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
